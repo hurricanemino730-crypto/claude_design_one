@@ -1,0 +1,12 @@
+<!-- @dsCard group="Components" viewport="700x80" name="NavBar" subtitle="Sticky translucent nav with language toggle" -->
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../_ds_bundle.js"></script>
+<div id="root"></div>
+<script type="text/babel">
+const { NavBar } = window.KamakuraAiDesignSystem_9491db;
+function Demo(){
+  const [lang, setLang] = React.useState('JA');
+  return <NavBar lang={lang} onLangChange={setLang} links={[{label:'事業'},{label:'内製化支援'},{label:'業務記憶'},{label:'プロダクト'},{label:'Claude'},{label:'Lovable'},{label:'ブログ'}]} />;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>

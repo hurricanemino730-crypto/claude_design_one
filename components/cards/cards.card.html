@@ -1,0 +1,19 @@
+<!-- @dsCard group="Components" viewport="700x460" name="ServiceTile + ProductCard" subtitle="Alternating service tiles and product showcase" -->
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../_ds_bundle.js"></script>
+<div id="root"></div>
+<script type="text/babel">
+const { ServiceTile, ProductCard } = window.KamakuraAiDesignSystem_9491db;
+function Demo(){
+  return (
+    <div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr'}}>
+        <ServiceTile index="01" eyebrow="AI駆動開発による業務システム内製化支援" title="現場に合わせた専用業務アプリを小さく早く内製化する" description="市販ソフトで合わない業務を、現場に合わせた専用アプリへ。" ctaPrimary={{label:'概算する'}} ctaSecondary={{label:'詳しく見る'}} tone="light" />
+        <ServiceTile index="02" eyebrow="AI業務記憶マネジメント" title="AIエージェントに、長期の業務記憶をもたせる" description="前回の判断、顧客ごとの事情、失敗から得た注意点を記憶にする。" ctaPrimary={{label:'相談する'}} tone="dark" />
+      </div>
+      <ProductCard name="GoOCR" tagline="文字も表も図も写真もテキストに" description="PDFや画像に閉じた文書を、コピー・検索・ダウンロードして使えるテキストへ。" tags={['契約書・請求書','手書き・スキャン','表・帳票']} href="#" />
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>

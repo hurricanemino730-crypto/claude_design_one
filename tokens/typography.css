@@ -1,0 +1,24 @@
+:root{
+--weight-light:300;
+--weight-regular:400;
+--weight-semibold:600;
+--size-display-xl:80px;
+--size-display-l:64px;
+--size-display-m:48px;
+--size-headline-l:40px;
+--size-headline-m:32px;
+--size-headline-s:28px;
+--size-body-l:21px;
+--size-body:17px;
+--size-body-s:14px;
+--size-caption:12px;
+--lh-display:1.05; /* @kind other */
+--lh-headline:1.1; /* @kind other */
+--lh-body:1.47; /* @kind other */
+--lh-caption:1.4; /* @kind other */
+--tracking-display:-0.015em;
+--tracking-headline:-0.012em;
+--tracking-body:-0.022em;
+--tracking-caption:0.011em;
+--tracking-eyebrow:0.06em;
+}

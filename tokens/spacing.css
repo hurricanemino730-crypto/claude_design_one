@@ -1,0 +1,23 @@
+:root{
+--space-1:4px;
+--space-2:8px;
+--space-3:12px;
+--space-4:16px;
+--space-5:24px;
+--space-6:32px;
+--space-7:48px;
+--space-8:64px;
+--space-9:96px;
+--space-10:140px;
+--space-11:180px;
+--container-narrow:680px;
+--container-default:980px;
+--container-wide:1200px;
+--radius-pill:980px;
+--radius-utility:8px;
+--radius-none:0px;
+--shadow-product:0 20px 40px rgba(0,0,0,.12);
+--ease-standard:cubic-bezier(.4,0,.2,1); /* @kind other */
+--duration-fast:150ms; /* @kind other */
+--duration-standard:300ms; /* @kind other */
+}

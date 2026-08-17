@@ -1,0 +1,265 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/cards/**",
+              "components/core/**",
+              "components/layout/**",
+              "components/navigation/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Inter))/i]",
+        "message": "Font not provided by the design system. Available: Inter."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|href|onClick|children|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, href, onClick, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|primary-dark|secondary|secondary-dark|utility|utility-dark|text)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'primary-dark' | 'secondary' | 'secondary-dark' | 'utility' | 'utility-dark' | 'text'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Eyebrow'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|children|key|ref|className|style|children)$/]",
+        "message": "<Eyebrow> doesn't accept that prop. Declared props: tone, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Eyebrow'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:light|dark)$/]",
+        "message": "<Eyebrow> tone must be one of 'light' | 'dark'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FooterLink'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|href|key|ref|className|style|children)$/]",
+        "message": "<FooterLink> doesn't accept that prop. Declared props: label, href."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LanguageToggle'] > JSXAttribute > JSXIdentifier[name!=/^(?:lang|onChange|key|ref|className|style|children)$/]",
+        "message": "<LanguageToggle> doesn't accept that prop. Declared props: lang, onChange."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LanguageToggle'] > JSXAttribute[name.name='lang'] > Literal[value!=/^(?:JA|EN)$/]",
+        "message": "<LanguageToggle> lang must be one of 'JA' | 'EN'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NavLink'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|href|key|ref|className|style|children)$/]",
+        "message": "<NavLink> doesn't accept that prop. Declared props: label, href."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ServiceFact'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|value|key|ref|className|style|children)$/]",
+        "message": "<ServiceFact> doesn't accept that prop. Declared props: label, value."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Button": {
+        "replaces": []
+      },
+      "Eyebrow": {
+        "replaces": []
+      },
+      "FooterLink": {
+        "replaces": []
+      },
+      "LanguageToggle": {
+        "replaces": []
+      },
+      "NavLink": {
+        "replaces": []
+      },
+      "ProductTag": {
+        "replaces": []
+      },
+      "ServiceFact": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--color-accent",
+      "--color-accent-dark",
+      "--color-accent-dark-hover",
+      "--color-accent-hover",
+      "--color-dark-1",
+      "--color-dark-2",
+      "--color-dark-3",
+      "--color-hairline-dark",
+      "--color-hairline-light",
+      "--color-ink",
+      "--color-ink-secondary",
+      "--color-ink-tertiary",
+      "--color-parchment",
+      "--color-text-on-dark",
+      "--color-text-on-dark-secondary",
+      "--color-text-on-dark-tertiary",
+      "--color-white",
+      "--container-default",
+      "--container-narrow",
+      "--container-wide",
+      "--duration-fast",
+      "--duration-standard",
+      "--ease-standard",
+      "--font-body",
+      "--font-display",
+      "--lh-body",
+      "--lh-caption",
+      "--lh-display",
+      "--lh-headline",
+      "--radius-none",
+      "--radius-pill",
+      "--radius-utility",
+      "--shadow-product",
+      "--size-body",
+      "--size-body-l",
+      "--size-body-s",
+      "--size-caption",
+      "--size-display-l",
+      "--size-display-m",
+      "--size-display-xl",
+      "--size-headline-l",
+      "--size-headline-m",
+      "--size-headline-s",
+      "--space-1",
+      "--space-10",
+      "--space-11",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-7",
+      "--space-8",
+      "--space-9",
+      "--surface-dark-1",
+      "--surface-dark-2",
+      "--surface-dark-3",
+      "--surface-light",
+      "--surface-parchment",
+      "--text-primary-on-dark",
+      "--text-primary-on-light",
+      "--text-secondary-on-dark",
+      "--text-secondary-on-light",
+      "--tracking-body",
+      "--tracking-caption",
+      "--tracking-display",
+      "--tracking-eyebrow",
+      "--tracking-headline",
+      "--weight-light",
+      "--weight-regular",
+      "--weight-semibold"
+    ],
+    "tokenKinds": {
+      "--color-white": "color",
+      "--color-parchment": "color",
+      "--color-ink": "color",
+      "--color-ink-secondary": "color",
+      "--color-ink-tertiary": "color",
+      "--color-hairline-light": "color",
+      "--color-accent": "color",
+      "--color-accent-hover": "color",
+      "--color-accent-dark": "color",
+      "--color-accent-dark-hover": "color",
+      "--color-dark-1": "color",
+      "--color-dark-2": "color",
+      "--color-dark-3": "color",
+      "--color-text-on-dark": "font",
+      "--color-text-on-dark-secondary": "font",
+      "--color-text-on-dark-tertiary": "font",
+      "--color-hairline-dark": "color",
+      "--surface-light": "color",
+      "--surface-parchment": "color",
+      "--surface-dark-1": "color",
+      "--surface-dark-2": "color",
+      "--surface-dark-3": "color",
+      "--text-primary-on-light": "font",
+      "--text-secondary-on-light": "font",
+      "--text-primary-on-dark": "font",
+      "--text-secondary-on-dark": "font",
+      "--font-display": "font",
+      "--font-body": "font",
+      "--weight-light": "font",
+      "--weight-regular": "font",
+      "--weight-semibold": "font",
+      "--size-display-xl": "spacing",
+      "--size-display-l": "spacing",
+      "--size-display-m": "spacing",
+      "--size-headline-l": "spacing",
+      "--size-headline-m": "spacing",
+      "--size-headline-s": "spacing",
+      "--size-body-l": "spacing",
+      "--size-body": "spacing",
+      "--size-body-s": "spacing",
+      "--size-caption": "spacing",
+      "--lh-display": "other",
+      "--lh-headline": "other",
+      "--lh-body": "other",
+      "--lh-caption": "other",
+      "--tracking-display": "font",
+      "--tracking-headline": "font",
+      "--tracking-body": "font",
+      "--tracking-caption": "font",
+      "--tracking-eyebrow": "font",
+      "--space-1": "spacing",
+      "--space-2": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-5": "spacing",
+      "--space-6": "spacing",
+      "--space-7": "spacing",
+      "--space-8": "spacing",
+      "--space-9": "spacing",
+      "--space-10": "spacing",
+      "--space-11": "spacing",
+      "--container-narrow": "spacing",
+      "--container-default": "spacing",
+      "--container-wide": "spacing",
+      "--radius-pill": "radius",
+      "--radius-utility": "radius",
+      "--radius-none": "radius",
+      "--shadow-product": "shadow",
+      "--ease-standard": "other",
+      "--duration-fast": "other",
+      "--duration-standard": "other"
+    },
+    "fontFamilies": [
+      "Inter"
+    ]
+  }
+}

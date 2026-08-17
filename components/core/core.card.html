@@ -1,0 +1,26 @@
+<!-- @dsCard group="Components" viewport="700x220" name="Button + Eyebrow" subtitle="Pill CTA, utility rect, and section eyebrow label" -->
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../_ds_bundle.js"></script>
+<div id="root" style="font-family:var(--font-body)"></div>
+<script type="text/babel">
+const { Button, Eyebrow } = window.KamakuraAiDesignSystem_9491db;
+function Demo(){
+  return (
+    <div style={{padding:20,background:'#fff',display:'flex',flexDirection:'column',gap:16}}>
+      <Eyebrow>Direction 01</Eyebrow>
+      <div style={{display:'flex',gap:12,flexWrap:'wrap'}}>
+        <Button variant="primary">相談する</Button>
+        <Button variant="secondary">詳しく見る</Button>
+        <Button variant="utility">AI 見積</Button>
+        <Button variant="text">詳細を見る →</Button>
+      </div>
+      <div style={{background:'var(--color-dark-1)',padding:16,display:'flex',gap:12,alignItems:'center'}}>
+        <Eyebrow tone="dark">Mission</Eyebrow>
+        <Button variant="primary-dark">相談する</Button>
+        <Button variant="utility-dark">概算する</Button>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>

@@ -1,0 +1,156 @@
+<!-- @dsCard group="kamakura.ai Marketing Site" viewport="1100x900" name="Home" subtitle="Full-page recreation of the nihonbashi.ai structure rebuilt as kamakura.ai" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../_ds_bundle.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--font-body);background:#fff}a{color:var(--color-accent)}a:hover{color:var(--color-accent-hover)}</style>
+</head><body><div id="root"></div>
+<script type="text/babel" data-presets="react">
+const { Button, Eyebrow, NavBar, ServiceTile, ProductCard, Footer } = window.KamakuraAiDesignSystem_9491db;
+
+const NAV_LINKS = [{label:'事業'},{label:'内製化支援'},{label:'業務記憶'},{label:'プロダクト'},{label:'Claude'},{label:'Lovable'},{label:'ブログ'}];
+
+const container = { maxWidth: 980, margin: '0 auto', padding: '0 24px' };
+const sectionPad = { padding: '140px 0' };
+
+function Hero(){
+  return (
+    <section style={{...sectionPad, paddingTop: 120, background:'#fff', textAlign:'center'}}>
+      <div style={container}>
+        <Eyebrow style={{textAlign:'center', marginBottom:20}}>Knowledge for Working AI</Eyebrow>
+        <h1 style={{fontSize:56, fontWeight:600, letterSpacing:'var(--tracking-display)', lineHeight:1.15, color:'var(--color-ink)', margin:'0 auto 24px', maxWidth:760}}>
+          組織の知恵も、世の中のデータもAIと人が使える資産に
+        </h1>
+        <p style={{fontSize:21, lineHeight:1.5, color:'var(--color-ink-secondary)', maxWidth:620, margin:'0 auto 36px'}}>
+          組織に眠る知恵も、法令や補助金といった世の中のデータも、AIと人が使える形に整えるAI-nativeラボです。AI駆動開発で、その知識を使う現場の仕組みまでつくります。
+        </p>
+        <div style={{display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap'}}>
+          <Button variant="primary">AI活用・内製化を相談する</Button>
+          <Button variant="secondary">事業を見る</Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const SERVICES = [
+  { index:'01', eyebrow:'AI駆動開発による業務システム内製化支援', title:'現場に合わせた専用業務アプリを小さく早く内製化する', description:'市販ソフトで合わない業務を、現場に合わせた専用アプリへ。AI駆動開発で短期間・低コストに内製化します。', facts:[{label:'支援内容',value:'業務整理、要件設計、専用アプリ構築'},{label:'対象業務',value:'見積・日報・承認・案件管理など'}], ctaPrimary:{label:'システム内製化を概算する'}, ctaSecondary:{label:'詳しく見る'}, tone:'light' },
+  { index:'02', eyebrow:'AI業務記憶マネジメント', title:'AIエージェントに、長期の業務記憶をもたせる', description:'前回の判断、顧客ごとの事情、失敗から得た注意点を、AIエージェントが参照できる長期の業務記憶にします。', facts:[{label:'支援内容',value:'記憶設計、導入設定、運用ルール整備'},{label:'対象情報',value:'判断基準・手順・顧客対応・案件履歴'}], ctaPrimary:{label:'相談する'}, ctaSecondary:{label:'AI業務記憶を詳しく'}, tone:'dark' },
+  { index:'03', eyebrow:'御社のAI担当を、月額で', title:'ツール選定から社内教育まで、毎月伴走します', description:'月1回のオンラインミーティングとチャットで相談しながら、支援範囲や進め方は御社の状況に合わせて決めていきます。', facts:[{label:'料金',value:'月額 10万円〜（1社）'},{label:'進め方',value:'月1回のオンラインMTGとチャットで随時相談'}], ctaPrimary:{label:'このプランを相談する'}, ctaSecondary:{label:'初月無料の詳細を見る'}, tone:'dark' },
+  { index:'04', eyebrow:'自社AIプロダクト', title:'GoOCR / Kokai Dataという知識基盤', description:'文書・画像・PDF、公開データ・専門情報をAIが読める・引用できる知識基盤として提供します。', facts:[{label:'ラインアップ',value:'GoOCR、Kokai Data'},{label:'提供価値',value:'AIが読める・引用できる知識基盤'}], ctaPrimary:{label:'プロダクトを見る'}, tone:'light' },
+];
+
+function Services(){
+  return (
+    <section id="services">
+      <div style={{...container, padding:'100px 24px 40px'}}>
+        <Eyebrow>Services</Eyebrow>
+        <h2 style={{fontSize:40, fontWeight:600, letterSpacing:'var(--tracking-headline)', margin:'12px 0 20px', color:'var(--color-ink)'}}>私たちが手がける事業</h2>
+        <p style={{fontSize:17, lineHeight:1.47, color:'var(--color-ink-secondary)', maxWidth:640}}>kamakura.aiは、AI駆動開発による業務システム内製化支援、AI業務記憶、AI導入・活用の月次伴走支援、自社AIプロダクトを通じて、文書・データ・判断基準・業務フローをAIが参照できる形に整え、業務で使われる知識資産へ変えていきます。</p>
+      </div>
+      <div style={{display:'grid', gridTemplateColumns:'1fr 1fr'}}>
+        {SERVICES.map((s,i) => <ServiceTile key={i} {...s} />)}
+      </div>
+    </section>
+  );
+}
+
+function Products(){
+  return (
+    <section id="products" style={{background:'var(--color-white)'}}>
+      <div style={{...container, padding:'120px 24px 40px'}}>
+        <Eyebrow>Products</Eyebrow>
+        <h2 style={{fontSize:40, fontWeight:600, letterSpacing:'var(--tracking-headline)', margin:'12px 0 0', color:'var(--color-ink)'}}>自社AIプロダクト</h2>
+      </div>
+      <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:1, background:'var(--color-hairline-light)'}}>
+        <ProductCard name="GoOCR" tagline="文字も表も図も写真もテキストに" description="PDFや画像に閉じた文書を、コピー・検索・ダウンロードして使えるテキストへ。日本語の縦書き、手書き、図表の多い資料も、構造を保って読み取ります。" tags={['契約書・請求書','図表の多い資料','縦書き資料','手書き・スキャン','表・帳票']} features={[{title:'まるごとテキスト化',body:'文字・表・図・写真まで、コピーや検索に使える形へ'},{title:'表を Excel・CSV に',body:'PDFや画像の表を、集計に使えるデータへ'}]} href="https://gocr.ai" />
+        <ProductCard name="Kokai Data" tagline="公共データの AI 連携基盤" description="公的・専門データを、AIが引用できる知識基盤へ。企業登記・補助金・法令・統計などの公開情報を、引用元つきで参照できる形に整えます。" tags={['登記','補助金','法令','統計','調達','EDINET']} features={[{title:'MCP で接続',body:'AI エージェントから引用元つきで直接参照'},{title:'Web アプリ',body:'ブラウザから検索・閲覧'}]} href="https://kokai.ai" />
+      </div>
+    </section>
+  );
+}
+
+function Mission(){
+  return (
+    <section style={{background:'var(--color-dark-2)', color:'var(--color-text-on-dark)', ...sectionPad, textAlign:'center'}}>
+      <div style={container}>
+        <Eyebrow tone="dark" style={{textAlign:'center', marginBottom:24}}>Mission</Eyebrow>
+        <h2 style={{fontSize:40, fontWeight:600, letterSpacing:'var(--tracking-headline)', lineHeight:1.3, margin:'0 auto 28px', maxWidth:760}}>
+          人とAIが共に働く社会に、同じ根拠で判断できる知識資産をつくる
+        </h2>
+        <p style={{fontSize:17, lineHeight:1.47, color:'var(--color-text-on-dark-secondary)', maxWidth:640, margin:'0 auto'}}>
+          文書、公開データ、業務フロー、判断基準をAIが参照できる形に整え、人とAIが同じ根拠を共有しながら、仕事や学びを進められる状態をつくります。業務システム内製化支援、AI業務記憶マネジメント、GoOCR / Kokai Dataを通じて、ナレッジを日々使われる知識資産へ育てます。
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function WhyKamakura(){
+  return (
+    <section style={{background:'var(--color-parchment)', ...sectionPad}}>
+      <div style={container}>
+        <Eyebrow>Why kamakura</Eyebrow>
+        <h2 style={{fontSize:40, fontWeight:600, letterSpacing:'var(--tracking-headline)', margin:'12px 0 28px', color:'var(--color-ink)', maxWidth:600}}>変わらない知恵を、新しい働き方へ</h2>
+        <p style={{fontSize:17, lineHeight:1.47, color:'var(--color-ink-secondary)', maxWidth:640, marginBottom:16}}>
+          鎌倉は、八百年前に開かれた都でありながら、常に時代の変わり目に新しい仕組みを生み出してきた土地です。古い寺社が守り継ぐ知恵と、そのすぐ隣で生まれる新しい商いや工夫が、同じ谷戸の中に共存しています。
+        </p>
+        <p style={{fontSize:17, lineHeight:1.47, color:'var(--color-ink-secondary)', maxWidth:640}}>
+          守るべき核を残しながら、働き方だけを更新する。その姿勢を、私たちはAI時代のものづくりに重ねています。kamakura.aiという名前には、その考えを込めています。
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Contact(){
+  return (
+    <section style={{...sectionPad, textAlign:'center', background:'#fff'}} id="contact">
+      <div style={container}>
+        <Eyebrow style={{textAlign:'center', marginBottom:20}}>Contact</Eyebrow>
+        <h2 style={{fontSize:40, fontWeight:600, letterSpacing:'var(--tracking-headline)', lineHeight:1.3, margin:'0 auto 28px', maxWidth:640}}>眠っているナレッジを、AIが働く力へ</h2>
+        <p style={{fontSize:17, lineHeight:1.47, color:'var(--color-ink-secondary)', maxWidth:600, margin:'0 auto 36px'}}>
+          業務文書、判断基準、顧客対応、現場の知識、過去の提案。業務や社会に眠るナレッジを、AIが参照し、判断し、業務遂行に使える資産へ変えていきます。
+        </p>
+        <div style={{display:'flex', gap:14, justifyContent:'center', flexWrap:'wrap'}}>
+          <Button variant="primary">AI活用・内製化を相談する</Button>
+          <Button variant="secondary">システム内製化を概算する</Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TechStack(){
+  const stack = ['Claude','Lovable','Google Cloud','OpenAI','AWS','GitHub','Gemini'];
+  return (
+    <section style={{padding:'80px 24px', textAlign:'center', background:'var(--color-white)', borderTop:'1px solid var(--color-hairline-light)'}}>
+      <Eyebrow style={{textAlign:'center', marginBottom:28}}>Tech Stack</Eyebrow>
+      <div style={{display:'flex', gap:36, justifyContent:'center', flexWrap:'wrap', color:'var(--color-ink-tertiary)', fontSize:15}}>
+        {stack.map((s,i) => <span key={i}>{s}</span>)}
+      </div>
+    </section>
+  );
+}
+
+function App(){
+  const [lang, setLang] = React.useState('JA');
+  return (
+    <div>
+      <NavBar lang={lang} onLangChange={setLang} links={NAV_LINKS} />
+      <Hero/>
+      <Services/>
+      <Products/>
+      <Mission/>
+      <WhyKamakura/>
+      <Contact/>
+      <TechStack/>
+      <Footer sitemap={[{label:'サービス'},{label:'内製化支援'},{label:'プロダクト'},{label:'AI業務記憶'},{label:'Claude'},{label:'Lovable'},{label:'ブログ'}]} sites={[{label:'GoOCR — 文書・画像・PDFを、そのまま使えるテキストに', href:'https://gocr.ai'},{label:'Kokai Data — AIが引用できる経営データ基盤', href:'https://kokai.ai'}]} />
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body></html>
